@@ -1,13 +1,60 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+
+    public static void main(String[] args) {
+
+        Car car = new Car("Camry", 2022, 4, "Petrol");
+
+        Motorcycle motorcycle =
+                new Motorcycle("Mers", 2023, false);
+
+        Truck truck =
+                new Truck("Man", 2021, 12.5, 6);
+
+        Driver driver1 =
+                new Driver("Yermur", "KZ123456");
+
+        Driver driver2 =
+                new Driver("Donik", "KZ789012");
+
+        car.setDriver(driver1);
+
+        motorcycle.setDriver(driver2);
+
+        truck.setDriver(driver1);
+
+        Vehicle[] vehicles = {
+                car,
+                motorcycle,
+                truck
+        };
+
+        for (Vehicle vehicle : vehicles) {
+
+            System.out.println("\n==============");
+
+
+            vehicle.startEngine();
+
+
+            vehicle.displayInfo();
+
+
+            if (vehicle instanceof Car) {
+                ((Car) vehicle).displayCarInfo();
+
+            } else if (vehicle instanceof Motorcycle) {
+                ((Motorcycle) vehicle).displayMotorcycleInfo();
+
+            } else if (vehicle instanceof Truck) {
+                ((Truck) vehicle).displayTruckInfo();
+            }
+
+            vehicle.displayDriverInfo();
+
+            vehicle.stopEngine();
+        }
+
+        System.out.println("\nAll vehicles.");
+    }
 }
