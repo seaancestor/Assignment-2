@@ -24,3 +24,4 @@ public class Motorcycle extends Vehicle {
         System.out.println("Has sidecar: " + hasSidecar);
     }
 }
+

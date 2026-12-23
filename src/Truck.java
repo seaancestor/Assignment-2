@@ -26,3 +26,4 @@ public class Truck extends Vehicle {
         System.out.println("Number of axles: " + numAxles);
     }
 }
+
