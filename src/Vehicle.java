@@ -3,6 +3,7 @@ public abstract class Vehicle {
 
     private String brand;
     protected int year;
+    private Driver driver;
 
     public Vehicle(String brand, int year) {
         this.brand = brand;
@@ -21,5 +22,16 @@ public abstract class Vehicle {
 
     String getBrand() {
         return brand;
+    }
+    public void setDriver(Driver driver) {
+        this.driver = driver;
+    }
+
+    public void displayDriverInfo() {
+        if (driver != null) {
+            driver.displayDriverInfo();
+        } else {
+            System.out.println("No driver assigned.");
+        }
     }
 }
